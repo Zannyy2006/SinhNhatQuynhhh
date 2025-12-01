@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chúc Mừng Sinh Nhật Quỳnh</title>
+<style>
+  /* ================= CẤU TRÚC CHUNG ================= */
+  body {
+    margin: 0; padding: 0;
+    min-height: 100vh; background-color: #1a2a3a;
+    font-family: 'Arial', sans-serif; overflow: hidden;
+    position: relative;
+    cursor: default;
+    transition: background-color 1s ease; /* Chuyển màu nền mượt mà */
+  }
+
+  /* Khi tắt nến, nền tối đi */
+  body.dark-mode {
+    background-color: #0d161f;
+  }
+
+  /* --- HIỆU ỨNG CHỮ "SOCXAOSAOT" CHẠY THEO CHUỘT --- */
+  .trail-text {
+    position: absolute; pointer-events: none; color: #fff;
+    font-size: 14px; font-weight: bold; font-family: 'Courier New', monospace; 
+    z-index: 9999; white-space: nowrap; opacity: 1;
+    animation: text-fall 1s linear forwards;
+    text-shadow: 0 0 5px rgba(255, 71, 87, 0.8);
+  }
+  @keyframes text-fall {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(10px, 50px) scale(0.5); }
+  }
+
+  /* --- LAYOUT CHÍNH --- */
+  .screen {
+    position: absolute; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    flex-direction: column; transition: opacity 0.5s ease;
+    z-index: 2;
+  }
+  .hidden { opacity: 0; visibility: hidden; pointer-events: none; display: none !important; }
+
+
+  /* ================= PHẦN 1: PHONG THƯ ================= */
+  .container { position: relative; width: 320px; height: 220px; cursor: pointer; perspective: 1500px; margin: 0 50px; }
+  .envelope { position: relative; width: 100%; height: 100%; background: linear-gradient(135deg, #e84118, #c23616); border-radius: 0 0 10px 10px; box-shadow: 0 25px 50px rgba(0,0,0,0.5); z-index: 10; }
+  .envelope::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: #862316; z-index: 0; border-radius: 0 0 10px 10px; box-shadow: inset 0 10px 20px rgba(0,0,0,0.3); }
+  
+  /* Ảnh Polaroid */
+  .photo {
+    position: absolute; top: 50%; left: 50%; width: 100px; height: 100px; 
+    background: #fff; padding: 5px 5px 25px 5px; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3); border-radius: 3px;
+    --tx: -50%; --ty: -50%; --rot: 0deg;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg); opacity: 0; z-index: 5;
+    transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); pointer-events: auto;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #eee; }
+
+  /* Tọa độ bay */
+  .container.is-open .p1 { --tx: -460%; --ty: -120%; --rot: -15deg; opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .p3 { --tx: -460%; --ty: 120%;  --rot: -5deg;  opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .p5 { --tx: -320%; --ty: -100%; --rot: 5deg;   opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .p7 { --tx: -320%; --ty: 100%;  --rot: 10deg;  opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .p2 { --tx: 380%;  --ty: -120%; --rot: 15deg;  opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .p4 { --tx: 380%;  --ty: 120%;  --rot: 5deg;   opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .p6 { --tx: 240%;  --ty: -100%; --rot: -5deg;  opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .p8 { --tx: 240%;  --ty: 100%;  --rot: -10deg; opacity: 1; z-index: 20; transition-delay: 0.25s; }
+  .container.is-open .photo { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1); }
+  .photo:hover { z-index: 100 !important; transform: translate(var(--tx), var(--ty)) rotate(0deg) scale(1.8) !important; box-shadow: 0 30px 60px rgba(0,0,0,0.6); transition-duration: 0.3s; }
+
+  /* Thư */
+  .letter {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(0);
+    width: 280px; height: 180px; background: #fffbf0;
+    background-image: linear-gradient(to bottom, #fffbf0 90%, #eee 100%);
+    border: 1px solid #ddd; border-radius: 5px; padding: 20px; text-align: center;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.1); z-index: 15;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .letter h2 { margin: 0 0 10px; color: #e84118; font-family: 'Brush Script MT', cursive; font-size: 32px; }
+  .letter p { font-size: 14px; color: #555; margin: 5px 0; line-height: 1.6; font-family: serif; font-style: italic; }
+  .heart-decor { font-size: 28px; color: #e84118; margin-top: 10px; animation: heartbeat 1.5s infinite; }
+  .pocket { position: absolute; bottom: 0; left: 0; width: 0; height: 0; border-left: 160px solid #e84118; border-right: 160px solid #e84118; border-top: 120px solid transparent; border-bottom: 100px solid #ea542b; z-index: 16; border-radius: 0 0 10px 10px; filter: drop-shadow(0 -2px 5px rgba(0,0,0,0.2)); pointer-events: none; }
+  .lid { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 160px solid transparent; border-right: 160px solid transparent; border-top: 120px solid #e84118; transform-origin: top; transition: transform 0.5s ease-in-out; z-index: 20; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.3)); }
+  .seal { position: absolute; top: -85px; left: -22px; width: 44px; height: 44px; background: radial-gradient(circle at 30% 30%, #fbc531, #e1b12c); border-radius: 50%; display: flex; justify-content: center; align-items: center; box-shadow: inset 0 2px 3px rgba(255,255,255,0.4), inset 0 -2px 3px rgba(0,0,0,0.2), 0 3px 6px rgba(0,0,0,0.3); border: 2px solid #d35400; font-size: 22px; z-index: 21; color: #c23616; }
+  .seal::before { content: '❤'; }
+  .container.is-open .lid { transform: rotateX(180deg); z-index: 0; }
+  .container.is-open .letter { transform: translateX(-50%) translateY(-120px) rotate(0deg); z-index: 15; }
+  @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  .instruction { margin-top: 80px; color: #fff; font-size: 14px; opacity: 0.6; letter-spacing: 2px; animation: blink 3s infinite; text-transform: uppercase; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  .next-btn {
+    position: absolute; bottom: 30px; 
+    padding: 12px 25px; background: #ff4757; color: white; border: none;
+    font-size: 16px; font-weight: bold; border-radius: 30px; cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4); transition: all 0.3s ease;
+    z-index: 100; opacity: 0; visibility: hidden; transform: translateY(20px);
+  }
+  .next-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .next-btn:hover { background: #ff6b81; transform: scale(1.1); }
+
+
+  /* ================= PHẦN 2: BÁNH KEM ================= */
+  .cake-title {
+    font-family: 'Brush Script MT', cursive; font-size: 70px;
+    text-align: center; width: 100%; position: absolute; top: 7%; left: 0; z-index: 50;
+    background: repeating-linear-gradient(45deg, #f1c40f, #f1c40f 20px, #ffeb3b 20px, #ffeb3b 40px, #e67e22 40px, #e67e22 60px);
+    background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(241, 196, 15, 0.5));
+    animation: stripe-move 3s linear infinite, title-float 3s ease-in-out infinite;
+    opacity: 0; animation-name: fadeIn, stripe-move, title-float; animation-duration: 1.5s, 3s, 3s; animation-delay: 0.5s, 0s, 0s; animation-timing-function: ease, linear, ease-in-out; animation-iteration-count: 1, infinite, infinite; animation-fill-mode: forwards, none, none;
+  }
+  @keyframes stripe-move { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+  @keyframes title-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .cake-container { position: relative; width: 350px; height: 350px; display: flex; justify-content: center; align-items: flex-end; opacity: 0; animation: bounceIn 1s 0.5s ease forwards, float 3s 1.5s ease-in-out infinite; margin-top: 100px; }
+  .plate { position: absolute; bottom: 0; width: 380px; height: 15px; background: #ecf0f1; border-radius: 10px; box-shadow: 0 10px 15px rgba(0,0,0,0.3); animation: shadow-pulse 3s 1.5s ease-in-out infinite; }
+  .cake-layer { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 15px 15px 5px 5px; }
+  .layer-bottom { width: 300px; height: 100px; bottom: 15px; background: radial-gradient(circle at 30% 30%, #ff9a9e, #ff758c); border-bottom: 5px solid #d45d7d; z-index: 1; }
+  .layer-middle { width: 220px; height: 80px; bottom: 115px; background: radial-gradient(circle at 30% 30%, #fad0c4, #ff9a9e); border-bottom: 5px solid #d45d7d; z-index: 2; }
+  .layer-top { width: 150px; height: 70px; bottom: 195px; background: radial-gradient(circle at 30% 30%, #fff1eb, #ace0f9); border-bottom: 5px solid #8ab6d6; z-index: 3; }
+  .drip { position: absolute; top: 0; left: 0; width: 100%; height: 25px; background: white; border-radius: 15px 15px 0 0; }
+  .drip::after { content: ''; position: absolute; top: 25px; left: 0; width: 100%; height: 15px; background: radial-gradient(circle, white 8px, transparent 10px); background-size: 25px 20px; }
+
+  /* NẾN SỐ */
+  .candle-container { position: absolute; bottom: 260px; left: 50%; transform: translateX(-50%); display: flex; gap: 15px; z-index: 10; }
+  .candle-wrap { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+  .wax-number { font-size: 80px; font-weight: 900; color: #f1c40f; text-shadow: 1px 1px 0 #e67e22, 2px 2px 0 #e67e22, 3px 3px 0 #e67e22, 4px 4px 5px rgba(0,0,0,0.2); position: relative; margin-top: -5px; z-index: 1; }
+  .wick { width: 4px; height: 12px; background: #333; border-radius: 2px; position: relative; z-index: 2; }
+  
+  /* LỬA */
+  .flame {
+    width: 24px; height: 40px; 
+    background: radial-gradient(ellipse at bottom, #fff 20%, #ffeb3b 50%, #ff5722 90%);
+    border-radius: 50% 50% 35% 35% / 60% 60% 40% 40%; position: relative; margin-bottom: -8px; z-index: 3;
+    box-shadow: 0 0 25px rgba(255, 235, 59, 0.6), 0 0 50px rgba(255, 87, 34, 0.4);
+    animation: flame-flicker 0.8s infinite alternate ease-in-out; transform-origin: center bottom;
+    transition: all 0.2s ease-in; /* Tắt nhanh */
+  }
+  
+  /* CLASS KHI NẾN TẮT (Tắt lửa hoàn toàn) */
+  .flame.out {
+    opacity: 0;
+    transform: scale(0); /* Thu nhỏ về 0 */
+    box-shadow: none; /* Mất hào quang */
+    animation: none; /* Dừng rung lắc */
+  }
+  
+  /* KHÓI (Hiện ra khi nến tắt) */
+  .smoke {
+    position: absolute; bottom: 100%; left: 50%; width: 10px; height: 20px;
+    background: rgba(255,255,255,0.6); filter: blur(5px);
+    border-radius: 50%; opacity: 0; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .smoke.rise {
+    animation: smoke-rise 1.5s forwards;
+  }
+  @keyframes smoke-rise {
+    0% { opacity: 0.8; transform: translateX(-50%) translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-50px) scale(3); }
+  }
+
+
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+  @keyframes shadow-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.9); opacity: 0.7; } }
+  @keyframes flame-flicker { 0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.9; } 50% { transform: scale(1.1, 0.9) rotate(2deg); opacity: 1; filter: brightness(1.1); } }
+  
+  /* Chỉ rung lắc khi chưa tắt */
+  .candle-wrap:hover .flame:not(.out) { 
+    animation: flame-shake 0.2s infinite alternate linear; 
+    filter: brightness(1.3); 
+    box-shadow: 0 0 35px rgba(255, 235, 59, 0.9), 0 0 70px rgba(255, 87, 34, 0.7); 
+  }
+  
+  @keyframes flame-shake { 0% { transform: scale(1.1) rotate(-5deg) translateX(-2px); } 100% { transform: scale(1.1) rotate(5deg) translateX(2px); } }
+  @keyframes bounceIn { 0% { transform: scale(0); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+  .back-btn { margin-top: 60px; color: #fff; border: 1px solid #fff; padding: 10px 20px; border-radius: 20px; cursor: pointer; background: transparent; transition: 0.3s; }
+  .back-btn:hover { background: #fff; color: #1a2a3a; }
+
+  /* === POPUP ƯỚC NGUYỆN === */
+  .wish-popup {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px; border-radius: 15px;
+    text-align: center; z-index: 100;
+    box-shadow: 0 0 30px rgba(241, 196, 15, 0.6);
+    opacity: 0; visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 300px;
+  }
+  .wish-popup.show { opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1); }
+  .wish-popup h3 { margin: 0 0 15px; color: #e84118; font-family: 'Brush Script MT', cursive; font-size: 30px; }
+  .wish-popup p { color: #555; font-size: 16px; margin: 0; line-height: 1.5; }
+  .wish-popup .tap-hint { font-size: 12px; color: #999; margin-top: 15px; font-style: italic; }
+
+  /* --- RESPONSIVE MOBILE --- */
+  @media (max-width: 600px) {
+    .container { transform: scale(0.65); margin: 0; }
+    .container.is-open .p1 { --tx: -280%; --ty: -130%; } .container.is-open .p2 { --tx: 280%;  --ty: -130%; }
+    .container.is-open .p3 { --tx: -280%; --ty: 130%; }  .container.is-open .p4 { --tx: 280%;  --ty: 130%; }
+    .container.is-open .p5 { --tx: -160%; --ty: -110%; } .container.is-open .p6 { --tx: 160%;  --ty: -110%; }
+    .container.is-open .p7 { --tx: -160%; --ty: 110%; }  .container.is-open .p8 { --tx: 160%;  --ty: 110%; }
+    .cake-container { transform: scale(0.7); margin-top: 50px; }
+    .cake-title { font-size: 40px; top: 10%; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="screen-envelope" class="screen">
+    <div class="container" id="gift-container">
+      <div class="photo p1"><img src="Anh1.JPG" alt="Ảnh 1"></div>
+      <div class="photo p2"><img src="TYQP0132.JPG" alt="Ảnh 2"></div>
+      <div class="photo p3"><img src="SGRK5415.JPG" alt="Ảnh 3"></div>
+      <div class="photo p4"><img src="PAGA3823.JPG" alt="Ảnh 4"></div>
+      <div class="photo p5"><img src="GQXE4923.JPG" alt="Ảnh 5"></div>
+      <div class="photo p6"><img src="TFIE4710.JPG" alt="Ảnh 6"></div>
+      <div class="photo p7"><img src="HDFB4127.JPG" alt="Ảnh 7"></div>
+      <div class="photo p8"><img src="XFGQ9211.JPG" alt="Ảnh 8"></div>
+
+      <div class="envelope">
+        <div class="lid"><div class="seal"></div></div>
+        <div class="letter">
+          <h2>Happy Birthday!</h2>
+          <p>Chúc Quỳnh sinh nhật vui vẻ, học giỏi!</p>
+          <p>Thành công và Hạnh phúc nhé, nhớ trả 300 cái❤️!</p>
+          <div class="heart-decor">❤️</div>
+        </div>
+        <div class="pocket"></div>
+      </div>
+    </div>
+    <p class="instruction">Chạm vào phong thư</p>
+    <button class="next-btn" id="btn-to-cake">Thổi Nến Nhé 🎂 ➡</button>
+  </div>
+
+
+  <div id="screen-cake" class="screen hidden">
+    <div class="cake-title">Happy 18th Birthday!</div>
+
+    <div class="wish-popup" id="wish-popup">
+      <h3>Make a Wish... ✨</h3>
+      <p>Nhắm mắt lại và ước một điều ước cho tuổi 18 của Sóc nào!</p>
+      <p class="tap-hint">(Nhấn vào đây để thổi nến)</p>
+    </div>
+
+    <div class="cake-container" id="cake-container">
+      <div class="plate"></div>
+      <div class="cake-layer layer-bottom"><div class="drip"></div></div>
+      <div class="cake-layer layer-middle"><div class="drip"></div></div>
+      <div class="cake-layer layer-top"><div class="drip"></div></div>
+
+      <div class="candle-container">
+        <div class="candle-wrap">
+          <div class="flame" id="flame1"></div>
+          <div class="smoke" id="smoke1"></div>
+          <div class="wick"></div><div class="wax-number">1</div>
+        </div>
+        <div class="candle-wrap">
+          <div class="flame" id="flame2"></div>
+          <div class="smoke" id="smoke2"></div>
+          <div class="wick"></div><div class="wax-number">8</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="back-btn" id="btn-back">⬅ Xem lại thư</button>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const giftContainer = document.getElementById('gift-container');
+    const screenEnvelope = document.getElementById('screen-envelope');
+    const screenCake = document.getElementById('screen-cake');
+    const btnToCake = document.getElementById('btn-to-cake');
+    const btnBack = document.getElementById('btn-back');
+    const cakeContainer = document.getElementById('cake-container');
+    const wishPopup = document.getElementById('wish-popup');
+    const flames = document.querySelectorAll('.flame');
+    const smokes = document.querySelectorAll('.smoke');
+
+    // --- LOGIC PHONG THƯ ---
+    giftContainer.addEventListener('click', () => {
+        const isOpen = giftContainer.classList.toggle('is-open');
+        if (isOpen) {
+            setTimeout(() => {
+                confetti({ particleCount: 250, spread: 180, origin: { y: 0.6 }, colors: ['#ff4757', '#2ecc71', '#f1c40f', '#3498db'], scalar: 1.2 });
+                setTimeout(() => { btnToCake.classList.add('show'); }, 1000);
+            }, 250); 
+        } else {
+            btnToCake.classList.remove('show');
+        }
+    });
+
+    btnToCake.addEventListener('click', () => {
+        screenEnvelope.classList.add('hidden');
+        screenCake.classList.remove('hidden');
+        const duration = 3000; const end = Date.now() + duration;
+        (function frame() {
+          confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ffc0cb', '#ff69b4', '#ffd700'] });
+          confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ffc0cb', '#ff69b4', '#ffd700'] });
+          if (Date.now() < end) { requestAnimationFrame(frame); }
+        }());
+    });
+
+    btnBack.addEventListener('click', () => {
+        screenCake.classList.add('hidden');
+        screenEnvelope.classList.remove('hidden');
+        // Reset trạng thái nến khi quay lại (nếu muốn)
+        // resetCandles(); 
+    });
+
+    // --- LOGIC THỔI NẾN (MỚI) ---
+    let cakeStep = 0; // 0: Chưa làm gì, 1: Hiện bảng ước, 2: Đã thổi nến
+
+    screenCake.addEventListener('click', (e) => {
+        if (e.target.id === 'btn-back') return;
+
+        if (cakeStep === 0) {
+            wishPopup.classList.add('show');
+            cakeStep = 1;
+        } else if (cakeStep === 1) {
+            wishPopup.classList.remove('show'); 
+            
+            // Tắt lửa & Bật chế độ tối
+            flames.forEach(flame => flame.classList.add('out'));
+            document.body.classList.add('dark-mode'); // Thêm dòng này để tối nền
+            
+            // Hiện khói
+            smokes.forEach(smoke => smoke.classList.add('rise'));
+
+            // Bắn pháo giấy nhẹ
+            confetti({ particleCount: 100, spread: 100, origin: { y: 0.6 }, colors: ['#ffffff', '#f1c40f'] });
+            
+            cakeStep = 2;
+        }
+    });
+
+
+    // --- HIỆU ỨNG CHỮ "SOCXAOSAOT" ---
+    const trailColors = ['#ff4757', '#2ecc71', '#f1c40f', '#3498db', '#fff', '#e67e22'];
+    document.addEventListener('mousemove', function(e) {
+      if (Math.random() < 0.3) { 
+          const text = document.createElement('div');
+          text.className = 'trail-text';
+          text.textContent = 'Socxaosaot';
+          const color = trailColors[Math.floor(Math.random() * trailColors.length)];
+          text.style.color = color;
+          text.style.left = e.pageX + 'px';
+          text.style.top = e.pageY + 'px';
+          document.body.appendChild(text);
+          setTimeout(() => { text.remove(); }, 1000);
+      }
+    });
+  </script>
+
+</body>
+</html>
